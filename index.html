@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Memory Card Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="Memory Card Game">
+    <header>
+      <div class="title">
+        <div class="logo">M</div>
+        <div>
+          <h1>Memory Match</h1>
+          <p class="lead">Flip two cards to find matching pairs — race the clock and beat your best!</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="small" for="difficulty">Difficulty</label>
+        <select id="difficulty" aria-label="Difficulty level">
+          <option value="easy">Easy — 4 x 3</option>
+          <option value="medium" selected>Medium — 4 x 4</option>
+          <option value="hard">Hard — 6 x 4</option>
+        </select>
+        <button id="restartBtn" title="Restart game">Restart</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="small">Time</div>
+        <b id="timer">00:00</b>
+      </div>
+      <div class="stat">
+        <div class="small">Moves</div>
+        <b id="moves">0</b>
+      </div>
+      <div class="stat">
+        <div class="small">Pairs</div>
+        <b id="pairs">0 / 8</b>
+      </div>
+      <div class="stat">
+        <div class="small">Best</div>
+        <div id="best" style="font-size:13px;color:var(--muted)">—</div>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <h2>🎉 You Win!</h2>
+      <p id="modal-stats">Time: 00:00 • Moves: 0</p>
+      <div class="modal-row">
+        <button id="playAgain" class="primary">Play Again</button>
+        <button id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
